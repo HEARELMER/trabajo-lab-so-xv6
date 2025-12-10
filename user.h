@@ -1,6 +1,10 @@
 struct stat;
 struct rtcdate;
 
+int getpersonalizado(void);
+int getcount(void);
+int getppid(void);
+
 // system calls
 int fork(void);
 int exit(void) __attribute__((noreturn));

@@ -8,6 +8,9 @@
     int $T_SYSCALL; \
     ret
 
+SYSCALL(getpersonalizado)
+SYSCALL(getcount)
+SYSCALL(getppid)
 SYSCALL(fork)
 SYSCALL(exit)
 SYSCALL(wait)

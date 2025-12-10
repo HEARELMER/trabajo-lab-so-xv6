@@ -89,3 +89,25 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+int
+sys_getpersonalizado(void)
+{
+  return 27223303;
+}
+
+static int syscount = 0;
+int
+sys_getcount(void)
+{
+  return ++syscount;
+}
+
+int
+sys_getppid(void)
+{
+  struct proc *p = myproc();
+  if(p->parent)
+    return p->parent->pid;
+  return 0;
+}
