@@ -23,3 +23,5 @@
 #define SYS_getpersonalizado 22
 #define SYS_getcount 23
 #define SYS_getppid 24
+#define SYS_setuid 25
+#define SYS_getuid 26

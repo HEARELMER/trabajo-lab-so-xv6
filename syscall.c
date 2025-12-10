@@ -106,6 +106,8 @@ extern int sys_uptime(void);
 extern int sys_getpersonalizado(void);
 extern int sys_getcount(void);
 extern int sys_getppid(void);
+extern int sys_setuid(void);
+extern int sys_getuid(void);
 
 static int (*syscalls[])(void) = {
 [SYS_fork]    sys_fork,
@@ -132,6 +134,8 @@ static int (*syscalls[])(void) = {
 [SYS_getpersonalizado] sys_getpersonalizado,
 [SYS_getcount]         sys_getcount,
 [SYS_getppid]          sys_getppid,
+  [SYS_setuid] sys_setuid,
+  [SYS_getuid] sys_getuid,
 };
 
 void

@@ -111,3 +111,28 @@ sys_getppid(void)
     return p->parent->pid;
   return 0;
 }
+
+// Permite al proceso actual cambiar su UID
+int
+sys_setuid(void)
+{
+  int new_uid;
+
+  if(argint(0, &new_uid) < 0)
+    return -1; // Error en la lectura del argumento
+
+  if (new_uid < 0)
+    return -1; // Los UIDs deben ser positivos o cero
+
+  // Asigna el nuevo UID al proceso actual
+  myproc()->uid = new_uid;
+  return 0; // Éxito
+}
+
+
+// Retorna el UID del proceso actual
+int
+sys_getuid(void)
+{
+  return myproc()->uid;
+}

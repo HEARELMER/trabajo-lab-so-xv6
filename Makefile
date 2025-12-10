@@ -182,6 +182,7 @@ UPROGS=\
 	_wc\
 	_zombie\
 	_carrera\
+	_usertest
 
 fs.img: mkfs README $(UPROGS)
 	./mkfs fs.img README $(UPROGS)

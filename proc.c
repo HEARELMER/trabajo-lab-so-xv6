@@ -88,7 +88,7 @@ allocproc(void)
 found:
   p->state = EMBRYO;
   p->pid = nextpid++;
-
+  p->uid = 0; //UID 0 para procesos nuevos
   release(&ptable.lock);
 
   // Allocate kernel stack.
@@ -199,7 +199,7 @@ fork(void)
   np->sz = curproc->sz;
   np->parent = curproc;
   *np->tf = *curproc->tf;
-
+  np->uid = curproc->uid; // heradamos el uid del padre
   // Clear %eax so that fork returns 0 in the child.
   np->tf->eax = 0;
 
@@ -484,6 +484,19 @@ kill(int pid)
   acquire(&ptable.lock);
   for(p = ptable.proc; p < &ptable.proc[NPROC]; p++){
     if(p->pid == pid){
+      struct proc *curproc = myproc();
+
+      // Si el proceso no es Admin
+      if (curproc->uid != 0) {
+        // Y el proceso objetivo tiene un UID diferente, denegar la operación.
+        if (p->uid != curproc->uid) {
+          cprintf("Access Denied: UID %d cannot kill process %d (UID %d)\n",
+                  curproc->uid, pid, p->uid);
+          release(&ptable.lock);
+          return -1;
+        }
+      }
+
       p->killed = 1;
       // Wake process from sleep if necessary.
       if(p->state == SLEEPING)

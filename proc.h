@@ -49,6 +49,7 @@ struct proc {
   struct file *ofile[NOFILE];  // Open files
   struct inode *cwd;           // Current directory
   char name[16];               // Process name (debugging)
+  int uid; //id de usuario 0 = admin , si es mayor a 0 es user
 };
 
 // Process memory is laid out contiguously, low addresses first:
